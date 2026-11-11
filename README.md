@@ -1,8 +1,8 @@
-# 🦾FRC Robot Documentation
+# FRC Robot Documentation
 
 > Documentação técnica oficial do sistema de programação e controle do robô da equipe **PARATECH FRC**.
 
-## Sobre o projeto
+## Sobre o projeto:
 
 Este repositório tem como objetivo documentar o desenvolvimento, a programação e o funcionamento do robô utilizado pela equipe nas competições FIRST Robotics Competition (FRC).
 
@@ -28,7 +28,7 @@ Nosso objetivo é garantir que o conhecimento adquirido durante o desenvolviment
 - NetworkTables
 - Gradlew
 
-## 📚 Documentação
+## Documentação
 
 | Seção | Conteúdo |
 |---|---|
