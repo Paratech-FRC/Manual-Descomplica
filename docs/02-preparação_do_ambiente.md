@@ -1,11 +1,11 @@
-# 🤖 Template WPILib Explicada
+# Template WPILib Explicada
 
 Guia em português para quem está começando com o **template Command-Based da WPILib** (Java).
 Aqui você entende o que cada arquivo faz e como todos se conectam.
 
 ---
 
-## 📑 Sumário
+## Sumário
 
 - [A ideia geral](#-a-ideia-geral)
 - [Estrutura de pastas](#-estrutura-de-pastas)
@@ -21,7 +21,7 @@ Aqui você entende o que cada arquivo faz e como todos se conectam.
 
 ---
 
-## 💡 A ideia geral
+## A ideia geral
 
 O código do robô é dividido em peças, cada uma com uma função:
 
@@ -39,7 +39,7 @@ O código do robô é dividido em peças, cada uma com uma função:
 
 ---
 
-## 📁 Estrutura de pastas
+## Estrutura de pastas
 
 ```text
 src/main/java/frc/robot/
@@ -95,7 +95,7 @@ Controla o que o robô faz em cada **modo**. O robô sempre está em um destes:
 | `teleopInit()` | Uma vez, quando o teleoperado começa | Cancela o autônomo para ele não continuar no controle manual. |
 | `...Periodic()` | A cada 20 ms no modo ativo | No estilo Command-Based quase não se usa. |
 
-> ⚠️ Sem a linha `CommandScheduler.getInstance().run()` no `robotPeriodic()`,
+> Sem a linha `CommandScheduler.getInstance().run()` no `robotPeriodic()`,
 > **nenhum comando roda**.
 
 ---
@@ -140,7 +140,7 @@ Representa um **mecanismo do robô**. É onde ficam os motores, sensores e os m�
 | `periodic()` | Roda a cada 20 ms, mesmo sem comando ativo. Bom para atualizar o Shuffleboard ou ler sensores. |
 | `simulationPeriodic()` | Igual, mas só no simulador. |
 
-> 📌 Só **um comando por vez** pode usar um subsistema. Por isso o comando
+> Só **um comando por vez** pode usar um subsistema. Por isso o comando
 > precisa declará-lo com `addRequirements()`.
 
 ---
@@ -175,7 +175,7 @@ public static Command exampleAuto(ExampleSubsystem subsystem) {
 
 ---
 
-## 🔗 Como tudo se conecta
+## Como tudo se conecta
 
 ```mermaid
 flowchart TD
@@ -201,7 +201,7 @@ Passo a passo:
 
 ---
 
-## 🚀 Dicas para começar
+## Dicas para começar
 
 - **Novo mecanismo:** copie o `ExampleSubsystem`, renomeie e coloque os motores dele.
 - **Nova ação:** copie o `ExampleCommand`, renomeie e preencha `initialize`, `execute`, `end` e `isFinished`.
@@ -211,7 +211,7 @@ Passo a passo:
 
 ---
 
-## 📚 Referências
+## Referências
 
 - [Documentação oficial da WPILib](https://docs.wpilib.org)
 
