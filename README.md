@@ -34,7 +34,7 @@ Nosso objetivo é garantir que o conhecimento adquirido durante o desenvolviment
 |---|---|
 | [01 - Introdução](docs/01-introducao.md) | Apresentação do projeto |
 | [02 - Configuração](docs/02-preparação_do_ambiente.md) | Preparação do ambiente |
-| [03 - Hardware](Componentesdorobô) | Componentes do robô |
+| [03 - Hardware](Componentes do robô) | Componentes do robô |
 | [04 - Movimentação](docs/04-movimentacao.md) | Controle e deslocamento |
 | [05 - Swerve Drive](docs/05-swerve-drive.md) | Funcionamento do drivetrain |
 | [06 - Código](docs/06-explicacao-do-codigo.md) | Explicação da programação |
