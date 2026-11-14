@@ -70,7 +70,7 @@ Outras coisas que aparecem no projeto:
 
 Ele só chama `RobotBase.startRobot(Robot::new)`, que cria o `Robot` e inicia o loop principal.
 
-> ✅ Não precisa mexer, a não ser que você renomeie a classe `Robot`.
+> Não precisa mexer, a não ser que você renomeie a classe `Robot`.
 
 ---
 
