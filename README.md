@@ -41,7 +41,7 @@ Nosso objetivo é garantir que o conhecimento adquirido durante o desenvolviment
 | [07 - Odometry](docs/07-odometria.md) | Localização do robô |
 | [08 - Limelight](docs/08-limelight.md) | Visão computacional |
 | [09 - Testes](docs/09-testes-e-diagnosticos.md) | Testes e resolução de problemas |
-| [10 - Contribuição](docs/10-contribuicao.md) | Como dar continuidade ao projeto |
+
 
 ##  Para quem é esta documentação?
 
