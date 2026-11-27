@@ -9,13 +9,11 @@ Em um robô com Swerve Drive, ela permite acompanhar três informações princip
 
 - **X:** posição horizontal do robô no campo.
 - **Y:** posição vertical do robô no campo.
-- **Theta (θ):** orientação angular do robô, ou seja, para qual direção ele está apontando.
+- **Theta (θ):** orientação angular do robô, indicando para qual direção ele está apontando.
 
-Essas informações são utilizadas para que o robô consiga saber onde está e como está se movimentando.
+Essas informações permitem que o robô tenha uma estimativa de onde está e como está se movimentando.
 
-Por exemplo, quando o robô avança, sua posição X ou Y é atualizada. Quando gira, seu ângulo também é atualizado.
-
-## 2. Como a odometria funciona?
+## 2. Como funciona a odometria?
 
 A odometria utiliza informações coletadas pelos sensores instalados no robô para calcular sua posição.
 
@@ -23,19 +21,31 @@ Em um Swerve Drive, os principais componentes utilizados são:
 
 ### Encoders
 
-Os encoders são sensores responsáveis por medir o movimento dos motores ou das rodas. No Swerve Drive, ajudam a identificar quanto cada roda se deslocou e qual é o estado de cada módulo.
+Os encoders são sensores responsáveis por medir o movimento dos motores ou das rodas.
+
+No Swerve Drive, eles ajudam a identificar quanto cada roda se deslocou e qual é o estado de cada módulo.
 
 ### Giroscópio (Gyroscope)
 
-O giroscópio mede a orientação e a rotação do robô. Um exemplo utilizado na FRC é o Pigeon, da CTRE. Ele fornece informações sobre os ângulos do robô, ajudando o sistema a identificar para qual direção o chassi está apontando.
+O giroscópio mede a orientação e a rotação do robô.
+
+Um exemplo de sensor utilizado na FRC é o Pigeon, da CTRE. Ele fornece informações sobre os ângulos do robô, ajudando o sistema a identificar para qual direção o chassi está apontando.
 
 ### Módulos Swerve
 
-Cada módulo possui informações sobre a velocidade da roda e seu ângulo de direção. O sistema utiliza os dados dos quatro módulos para calcular como o robô está se movimentando.
+Cada módulo possui informações sobre a velocidade da roda e seu ângulo de direção.
+
+O sistema utiliza os dados dos quatro módulos para calcular como o robô está se movimentando.
 
 ## 3. O que é Pose2d?
 
-Na WPILib, a classe `Pose2d` representa a posição de um objeto em um espaço bidimensional. Ela reúne três informações: coordenada X, coordenada Y e rotação do robô.
+Na WPILib, a classe `Pose2d` representa a posição de um objeto em um espaço bidimensional.
+
+Ela reúne três informações:
+
+- Coordenada X.
+- Coordenada Y.
+- Rotação do robô.
 
 Exemplo:
 
@@ -47,7 +57,9 @@ Pose2d pose = new Pose2d(
 );
 ```
 
-Nesse exemplo, estamos representando uma posição com coordenadas X e Y e uma orientação de 90 graus. Esse código apenas cria uma representação de posição; ele não movimenta o robô nem calcula sua odometria.
+Nesse exemplo, estamos representando uma posição com coordenadas X e Y e uma orientação de 90 graus.
+
+É importante entender que esse exemplo apenas cria uma representação de posição. Ele não movimenta o robô nem calcula sua odometria.
 
 ## 4. O que é SwerveDriveOdometry?
 
@@ -60,6 +72,8 @@ Ela recebe informações como:
 - Posição anterior estimada.
 
 Com essas informações, o sistema atualiza a posição do robô conforme ele se movimenta.
+
+De maneira simplificada, o funcionamento pode ser representado assim:
 
 ```text
 Encoders dos módulos
@@ -74,13 +88,21 @@ Encoders dos módulos
        X, Y e θ
 ```
 
-Em projetos que utilizam YAGSL, boa parte da integração com os módulos e a odometria já é realizada pela própria biblioteca. Por isso, é importante verificar quais recursos já são disponibilizados pela versão utilizada antes de implementar outro sistema de odometria.
+Em projetos que utilizam YAGSL, boa parte da integração com os módulos e a odometria já é realizada pela própria biblioteca.
+
+Por isso, é importante verificar quais recursos já são disponibilizados pela versão utilizada no projeto antes de implementar outro sistema de odometria.
 
 ## 5. O que é SwerveDrivePoseEstimator?
 
-Além da odometria tradicional, a WPILib disponibiliza a classe `SwerveDrivePoseEstimator`. Ela funciona de maneira semelhante à odometria, mas também permite combinar informações de outras fontes de localização, como câmeras de visão computacional.
+Além da odometria tradicional, a WPILib disponibiliza a classe `SwerveDrivePoseEstimator`.
 
-Por exemplo, uma câmera equipada com um sistema de reconhecimento de AprilTags pode fornecer uma estimativa da posição do robô no campo. O Pose Estimator consegue combinar essas informações com os dados dos encoders e do giroscópio para melhorar a estimativa.
+Ela funciona de maneira semelhante à odometria, mas também permite combinar informações de outras fontes de localização, como câmeras de visão computacional.
+
+Por exemplo, uma câmera equipada com um sistema de reconhecimento de AprilTags pode fornecer uma estimativa da posição do robô no campo.
+
+O Pose Estimator consegue combinar essas informações com os dados dos encoders e do giroscópio para melhorar a estimativa da posição.
+
+A diferença principal é:
 
 | Sistema | Funcionamento |
 |---|---|
@@ -99,6 +121,8 @@ Em uma implementação que disponibilize o objeto `SwerveDrive` por meio da vari
 Pose2d robotPose = swerveDrive.getPose();
 ```
 
+Essa variável representa a posição estimada atual do robô.
+
 Também é possível acessar individualmente as coordenadas:
 
 ```java
@@ -108,15 +132,23 @@ double y = robotPose.getY();
 double angle = robotPose.getRotation().getDegrees();
 ```
 
-Assim, podemos obter a posição horizontal, a posição vertical e a orientação em graus.
+Assim, podemos obter:
+
+- `x`: posição horizontal.
+- `y`: posição vertical.
+- `angle`: orientação em graus.
 
 **Observação:** os nomes e as assinaturas dos métodos devem ser conferidos na versão do YAGSL utilizada pelo projeto. O exemplo demonstra o conceito de acesso à posição estimada.
 
 ## 7. Reiniciando a posição do robô
 
-Em determinadas situações, pode ser necessário definir novamente a posição inicial do robô, por exemplo, no início de uma partida ou durante testes.
+Em determinadas situações, pode ser necessário definir novamente a posição inicial do robô.
 
-Na WPILib, a classe `Pose2d` pode ser utilizada para representar a posição inicial desejada:
+Isso pode acontecer, por exemplo, no início de uma partida ou durante testes.
+
+Na WPILib, a classe `Pose2d` pode ser utilizada para representar a posição inicial desejada.
+
+Exemplo conceitual:
 
 ```java
 Pose2d initialPose = new Pose2d(
@@ -126,13 +158,17 @@ Pose2d initialPose = new Pose2d(
 );
 ```
 
-Essa variável representa uma posição inicial no campo. Em projetos com YAGSL, a redefinição da posição deve ser feita utilizando o método disponibilizado pela versão instalada da biblioteca.
+Essa variável representa uma posição inicial no campo.
 
-A posição estimada precisa estar coerente com a posição real do robô no campo. Caso contrário, os cálculos posteriores poderão apresentar erros.
+Em projetos com YAGSL, a redefinição da posição deve ser feita utilizando o método disponibilizado pela versão instalada da biblioteca.
+
+É importante lembrar que a posição estimada precisa estar coerente com a posição real do robô no campo. Caso contrário, os cálculos posteriores poderão apresentar erros.
 
 ## 8. Odometria e NetworkTables
 
-A NetworkTables é um sistema de comunicação utilizado na FRC para compartilhar informações entre o código do robô e outros programas. Com ela, podemos enviar os valores da odometria para ferramentas externas, como o AdvantageScope.
+A NetworkTables é um sistema de comunicação utilizado na FRC para compartilhar informações entre o código do robô e outros programas.
+
+Com ela, podemos enviar os valores da odometria para ferramentas externas, como o AdvantageScope.
 
 Por exemplo, podemos publicar as coordenadas do robô:
 
@@ -149,9 +185,15 @@ SmartDashboard.putNumber(
 );
 ```
 
-Nesse exemplo, `Odometria/X` recebe a coordenada X, `Odometria/Y` recebe a coordenada Y e `Odometria/Theta` recebe a orientação angular.
+Nesse exemplo:
 
-O `SmartDashboard` utiliza a infraestrutura de NetworkTables para publicar esses valores. Dessa maneira, outros programas conectados ao robô podem acompanhar as informações.
+- `Odometria/X` recebe a coordenada X.
+- `Odometria/Y` recebe a coordenada Y.
+- `Odometria/Theta` recebe a orientação angular.
+
+O `SmartDashboard` utiliza a infraestrutura de NetworkTables para publicar esses valores.
+
+Dessa maneira, outros programas conectados ao robô podem acompanhar as informações.
 
 ## 9. Visualizando a odometria no AdvantageScope
 
@@ -167,7 +209,12 @@ Ele permite acompanhar informações como:
 
 Quando os dados de posição estão sendo publicados corretamente, é possível utilizar os recursos de visualização do AdvantageScope para acompanhar o deslocamento do robô.
 
-Isso facilita a identificação de problemas, como posição estimada diferente da posição real, giroscópio com orientação incorreta, encoders apresentando valores inconsistentes ou deslocamento estimado em uma direção diferente da esperada.
+Isso facilita a identificação de problemas, como:
+
+- Posição estimada diferente da posição real.
+- Giroscópio com orientação incorreta.
+- Encoders apresentando valores inconsistentes.
+- Deslocamento estimado em uma direção diferente da esperada.
 
 ## 10. Como testar a odometria?
 
