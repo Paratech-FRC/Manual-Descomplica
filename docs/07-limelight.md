@@ -1,4 +1,4 @@
-# 08 — LIMELIGHT
+# 07 — LIMELIGHT
 ## Sistema de visão computacional e reconhecimento de AprilTags
 
 A Limelight é uma câmera inteligente utilizada na FIRST Robotics Competition (FRC) para identificar objetos, reconhecer AprilTags e fornecer informações visuais ao robô.
