@@ -39,7 +39,7 @@ Nosso objetivo é garantir que o conhecimento adquirido durante o desenvolviment
 | [05 - Swerve Drive](docs/05-swerve-drive.md) | Funcionamento do drivetrain |
 | [06 - Odometry](docs/06-odometria.md) | Localização do robô |
 | [07 - Limelight](docs/07-limelight.md) | Visão computacional |
-| [09 - Testes](docs/08-testes-e-diagnosticos.md) | Testes e resolução de problemas |
+| [08 - Testes](docs/08-testes-e-diagnosticos.md) | Testes e resolução de problemas |
 
 
 ##  Para quem é esta documentação?
