@@ -1,4 +1,4 @@
-# 09 — TESTES E DIAGNÓSTICOS
+# 08 — TESTES E DIAGNÓSTICOS
 ## Verificação, identificação e correção de problemas no robô
 
 Durante o desenvolvimento de um robô para a FIRST Robotics Competition (FRC), é essencial realizar testes frequentes para verificar se os componentes, sensores e sistemas de programação estão funcionando corretamente.
